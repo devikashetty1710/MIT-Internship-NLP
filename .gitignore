@@ -1,0 +1,25 @@
+
+# Python virtual environments
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Model files (large files)
+models/
+
+# Evaluation artifacts
+*.npz
+
+# Temporary backup files
+eval/train_bert_roberta_backup.py
+merged_dataset/unified_master_dataset_backup.csv
+
+# Temporary files
+*.tmp
