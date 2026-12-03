@@ -63,14 +63,13 @@ def extract_transformer_features(model_name, texts, batch_size=32):
     for b_ids, b_masks in tqdm(dataloader, desc="Extracting Features"):
         with torch.no_grad():
             outputs = model(input_ids=b_ids, attention_mask=b_masks)
-        
+
         # Use mean pooling over tokens
         mask_expanded = b_masks.unsqueeze(-1).expand(outputs.last_hidden_state.size()).float()
         sum_embeddings = torch.sum(outputs.last_hidden_state * mask_expanded, 1)
         sum_mask = torch.clamp(mask_expanded.sum(1), min=1e-9)
         mean_pooled = sum_embeddings / sum_mask
         embeddings.append(mean_pooled.cpu().numpy())
-
     return np.vstack(embeddings)
 
 def run_fast_cross_validation(model_name, df, seeds=[42, 100, 2024], n_splits=5):
@@ -147,7 +146,7 @@ def run_fast_cross_validation(model_name, df, seeds=[42, 100, 2024], n_splits=5)
 
 if __name__ == "__main__":
     DATASET_PATH = "merged_dataset/preprocessed_dataset.csv"
-    
+
     try:
         df = pd.read_csv(DATASET_PATH)
     except FileNotFoundError:
